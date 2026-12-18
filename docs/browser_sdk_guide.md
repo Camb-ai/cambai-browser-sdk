@@ -84,6 +84,15 @@ async function streamAndPlay(payload) {
 }
 ```
 
+## Agentic dubbing
+
+For dubbing, `client.dub.endToEndDubbing` accepts optional `mode: "agentic"` and
+`prompt` fields. Omit `mode` for the existing standard pipeline. Supply
+`target_language` or `target_languages` even when providing a prompt.
+
+See the [request model](EndToEndDubbingRequestPayload.md), [dub API](DubClient.md),
+and [agentic dubbing example](../examples/agentic_dubbing.ts) for polling and results.
+
 ## Choosing a Model
 
 Camb.ai offers three MARS models optimized for different use cases:

@@ -64,20 +64,48 @@ async function generateSpeech() {
 Dub a video from one language to another.
 
 ```typescript
-import { CambClient, Languages } from "@camb-ai/browser-sdk";
+import { CambApi, CambClient } from "@camb-ai/browser-sdk";
 
 const client = new CambClient({ apiKey: "..." });
 
 async function dubVideo() {
-  const response = await client.dubbing.endToEnd({
+  const response = await client.dub.endToEndDubbing({
     video_url: "https://example.com/video.mp4",
-    source_language: Languages.EN_US,
-    target_languages: [Languages.FR_FR],
+    source_language: CambApi.Languages.EN_US,
+    target_languages: [CambApi.Languages.FR_FR],
   });
 
   console.log("Dubbing Task ID:", response.task_id);
 }
 ```
+
+### Agentic dubbing
+
+Set `mode: "agentic"` to let an AI agent translate, voice, review and render the dub.
+Omitting `mode` keeps the standard pipeline. Both `mode` and `prompt` are optional
+and are sent only when supplied.
+
+```typescript
+const response = await client.dub.endToEndDubbing({
+  video_url: "https://example.com/video.mp4",
+  source_language: CambApi.Languages.EN_US,
+  target_languages: [CambApi.Languages.FR_FR],
+  mode: "agentic",
+  prompt: "Keep the tone formal. Preserve product names.",
+});
+```
+
+Agentic mode requires `target_language` or `target_languages`; missing targets return
+HTTP 400. The prompt adds direction, never replaces the target language, and is
+ignored in standard mode. All other options retain their meaning.
+
+Poll `client.dub.getEndToEndDubbingStatus({ task_id: response.task_id })` for the
+returned `agent_` task ID. Agentic tasks can take minutes even for short clips.
+On `SUCCESS`, pass `run_id` to `client.dub.getDubbedRunInfo({ run_id })` as usual.
+On `ERROR`, `message` can be an object containing `side`, `detail`, and `agent`.
+
+See the [complete polling example](examples/agentic_dubbing.ts),
+[request model](docs/EndToEndDubbingRequestPayload.md), and [dub API](docs/DubClient.md).
 
 ## 🛠️ Custom Providers
 
