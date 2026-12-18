@@ -106,7 +106,6 @@ On `ERROR`, `message` can be an object containing `side`, `detail`, and `agent`.
 
 See the [complete polling example](examples/agentic_dubbing.ts),
 [request model](docs/EndToEndDubbingRequestPayload.md), and [dub API](docs/DubClient.md).
-Backend production rollout is pending; SDK release must wait for that rollout.
 
 ## 🛠️ Custom Providers
 

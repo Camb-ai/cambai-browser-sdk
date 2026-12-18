@@ -36,5 +36,4 @@ change is needed. Standard string messages remain supported.
 This endpoint and its result shape are unchanged. Call it after `SUCCESS`.
 
 See the [complete agentic example](../examples/agentic_dubbing.ts) for creation,
-polling, error handling and result retrieval. Backend production rollout is pending;
-SDK release must wait for that rollout.
+polling, error handling and result retrieval.
