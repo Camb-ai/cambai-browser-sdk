@@ -8,6 +8,7 @@
     "type": "module",
     "scripts": {
         "build": "tsc",
+        "test": "npm run build && tsc -p tests/tsconfig.json && node --test tests/*.test.mjs",
         "prepublishOnly": "npm run build"
     },
     "keywords": [

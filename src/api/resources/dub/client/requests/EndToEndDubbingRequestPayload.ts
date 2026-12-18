@@ -15,6 +15,10 @@ export interface EndToEndDubbingRequestPayload {
     project_description?: string | null;
     folder_id?: number | null;
     video_url: string;
+    /** Dubbing mode. Omit for the standard pipeline. */
+    mode?: "standard" | "agentic";
+    /** Additional direction for agentic dubbing. Ignored in standard mode. */
+    prompt?: string | null;
     source_language: CambApi.Languages;
     target_language?: CambApi.Languages | null;
     target_languages?: CambApi.Languages[] | null;

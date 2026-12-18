@@ -1,0 +1,15 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true,
+        "rootDir": "..",
+        "paths": {
+            "@camb-ai/browser-sdk": ["../src/index.ts"]
+        }
+    },
+    "include": [
+        "agentic-dubbing.types.ts",
+        "../examples/dubbing.ts",
+        "../examples/agentic_dubbing.ts"
+    ]
+}
